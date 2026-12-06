@@ -1,1734 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <!-- Google tag (gtag.js) -->
-    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-DV859EX9F2"></script>
-    <script>
-  	window.dataLayer = window.dataLayer || [];
-  	function gtag(){dataLayer.push(arguments);}
-  	gtag('js', new Date());
-
-  	gtag('config', 'G-DV859EX9F2');
-		</script>
-    <title>Software Modbus Simulator and Sniffer Modbus RTU</title>
-    <meta name="description" content="Modbus simulator software and Sniffer Modbus, completely free (freeware), the most complete in GUI mode for Linux.">
-    <meta name="keywords" content="Modbus, Master, Client, Cliente , software, firmware, Simulator, Simulador, Sniffer, RTU, Server ">
-    <meta name="robots" content="">
-    <meta name="revisit-after" content="1 day">
-    <meta name="language" content="Portuguese">
-    <meta name="generator" content="Bluefish 2.2.14">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="canonical" href="https://www.scanbus.com.br">
-    <meta content="Rodrigo F. He4rnandes" name="author">
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Logo.png">
-    <style>
-
-:root {
-    --green: #20b66a;
-    --green-light: #47dc8e;
-    --green-dark: #12834b;
-    --dark: #09110d;
-    --dark-2: #0e1a13;
-    --dark-3: #14231a;
-    --surface: #ffffff;
-    --background: #f5f8f6;
-    --text: #18251d;
-    --muted: #66736b;
-    --border: #dce6df;
-    --max-width: 1200px;
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 80px;
-}
-
-body {
-    font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.65;
-}
-
-img {
-    max-width: 100%;
-}
-
-a {
-    color: inherit;
-}
-
-.container {
-    width: min(var(--max-width), calc(100% - 48px));
-    margin: auto;
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: rgba(9, 17, 13, .94);
-    backdrop-filter: blur(16px);
-
-    border-bottom: 1px solid rgba(255,255,255,.08);
-}
-
-.navbar {
-    min-height: 74px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 30px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    color: white;
-    text-decoration: none;
-
-    font-size: 1.35rem;
-    font-weight: 800;
-}
-
-.brand-logo {
-    width: 50px;
-    height: 50px;
-
-    object-fit: cover;
-
-    border-radius: 10px;
-
-    border: 1px solid rgba(255,255,255,.12);
-
-    box-shadow: 0 4px 14px rgba(0,0,0,.35);
-}
-
-.brand span {
-    color: var(--green-light);
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-nav a {
-    color: #cbd7cf;
-    text-decoration: none;
-
-    font-size: .92rem;
-    font-weight: 600;
-
-    transition: color .2s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-.nav-download {
-    padding: 9px 16px;
-
-    border-radius: 7px;
-
-    background: var(--green);
-
-    color: white !important;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-
-    padding: 105px 0 80px;
-
-    color: white;
-
-    background:
-        radial-gradient(
-            circle at 75% 15%,
-            rgba(32,182,106,.24),
-            transparent 30%
-        ),
-
-        radial-gradient(
-            circle at 15% 60%,
-            rgba(32,182,106,.09),
-            transparent 25%
-        ),
-
-        linear-gradient(
-            145deg,
-            #08100c 0%,
-            #102018 100%
-        );
-}
-
-.hero::before {
-    content: "";
-
-    position: absolute;
-    inset: 0;
-
-    opacity: .16;
-
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,.05) 1px,
-            transparent 1px
-        ),
-
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,.05) 1px,
-            transparent 1px
-        );
-
-    background-size: 50px 50px;
-
-    mask-image:
-        linear-gradient(
-            to bottom,
-            black,
-            transparent
-        );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    margin-bottom: 24px;
-
-    padding: 7px 15px;
-
-    border: 1px solid rgba(71,220,142,.3);
-    border-radius: 999px;
-
-    background: rgba(71,220,142,.08);
-
-    color: var(--green-light);
-
-    font-size: .86rem;
-    font-weight: 700;
-}
-
-.eyebrow::before {
-    content: "";
-
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-
-    background: var(--green-light);
-
-    box-shadow: 0 0 12px var(--green-light);
-}
-
-.hero h1 {
-    max-width: 1000px;
-    margin: auto;
-
-    font-size: clamp(3rem, 7vw, 5.8rem);
-
-    line-height: 1.02;
-
-    letter-spacing: -.055em;
-}
-
-.hero h1 span {
-    color: var(--green-light);
-}
-
-.hero-description {
-    max-width: 790px;
-
-    margin: 27px auto 34px;
-
-    color: #bdcbc2;
-
-    font-size: clamp(1.05rem, 2vw, 1.22rem);
-}
-
-
-/* =========================================================
-   BUTTONS
-========================================================= */
-
-.buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 13px;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 50px;
-
-    padding: 0 23px;
-
-    border-radius: 8px;
-
-    text-decoration: none;
-
-    font-weight: 750;
-
-    transition:
-        transform .2s,
-        background .2s,
-        border-color .2s;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-}
-
-.btn-primary {
-    background: var(--green);
-    color: white;
-
-    box-shadow: 0 12px 35px rgba(32,182,106,.22);
-}
-
-.btn-primary:hover {
-    background: var(--green-light);
-}
-
-.btn-secondary {
-    color: white;
-
-    border: 1px solid #526158;
-
-    background: rgba(255,255,255,.035);
-}
-
-.btn-secondary:hover {
-    border-color: #829188;
-    background: rgba(255,255,255,.07);
-}
-
-.trust-row {
-    margin-top: 32px;
-
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    gap: 8px 22px;
-
-    color: #91a197;
-
-    font-size: .88rem;
-}
-
-.trust-row span::before {
-    content: "✓";
-
-    color: var(--green-light);
-
-    margin-right: 7px;
-}
-
-.hero-window {
-    position: relative;
-
-    max-width: 1080px;
-
-    margin: 70px auto 0;
-
-    padding: 8px;
-
-    border: 1px solid #35463c;
-
-    border-radius: 15px;
-
-    background: #18251d;
-
-    box-shadow: 0 40px 100px rgba(0,0,0,.5);
-}
-
-.hero-window img {
-    display: block;
-    width: 100%;
-    border-radius: 9px;
-}
-
-
-/* =========================================================
-   INTRO STRIP
-========================================================= */
-
-.intro-strip {
-    padding: 28px 0;
-
-    background: white;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.intro-items {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-}
-
-.intro-item {
-    padding: 10px 25px;
-
-    text-align: center;
-
-    border-right: 1px solid var(--border);
-}
-
-.intro-item:last-child {
-    border-right: 0;
-}
-
-.intro-item strong {
-    display: block;
-    font-size: 1.05rem;
-}
-
-.intro-item span {
-    color: var(--muted);
-    font-size: .88rem;
-}
-
-
-/* =========================================================
-   COMMON SECTIONS
-========================================================= */
-
-section {
-    padding: 95px 0;
-}
-
-.section-heading {
-    max-width: 760px;
-
-    margin: 0 auto 55px;
-
-    text-align: center;
-}
-
-.section-kicker {
-    display: block;
-
-    margin-bottom: 10px;
-
-    color: var(--green-dark);
-
-    font-size: .78rem;
-
-    font-weight: 800;
-
-    letter-spacing: .13em;
-
-    text-transform: uppercase;
-}
-
-.section-heading h2 {
-    font-size: clamp(2rem, 4vw, 3.2rem);
-
-    line-height: 1.12;
-
-    letter-spacing: -.035em;
-}
-
-.section-heading p {
-    margin-top: 16px;
-
-    color: var(--muted);
-
-    font-size: 1.05rem;
-}
-
-
-/* =========================================================
-   FEATURES
-========================================================= */
-
-.features-grid {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-}
-
-.feature-card {
-    padding: 28px;
-
-    background: white;
-
-    border: 1px solid var(--border);
-
-    border-radius: 14px;
-
-    transition:
-        transform .25s,
-        box-shadow .25s,
-        border-color .25s;
-}
-
-.feature-card:hover {
-    transform: translateY(-4px);
-
-    border-color: rgba(32,182,106,.45);
-
-    box-shadow: 0 18px 45px rgba(19,49,31,.08);
-}
-
-.feature-icon {
-    width: 45px;
-    height: 45px;
-
-    margin-bottom: 18px;
-
-    display: grid;
-    place-items: center;
-
-    border-radius: 10px;
-
-    background: rgba(32,182,106,.1);
-
-    color: var(--green-dark);
-
-    font-size: 1.2rem;
-
-    font-weight: 900;
-}
-
-.feature-card h3 {
-    margin-bottom: 8px;
-
-    font-size: 1.1rem;
-}
-
-.feature-card p {
-    color: var(--muted);
-
-    font-size: .94rem;
-}
-
-
-/* =========================================================
-   TOOLS SHOWCASE
-========================================================= */
-
-.showcase {
-    background: var(--dark);
-
-    color: white;
-}
-
-.showcase .section-kicker {
-    color: var(--green-light);
-}
-
-.showcase .section-heading p {
-    color: #a9b8ae;
-}
-
-.tool {
-    display: grid;
-
-    grid-template-columns: .82fr 1.35fr;
-
-    gap: 65px;
-
-    align-items: center;
-
-    padding: 75px 0;
-
-    border-top: 1px solid rgba(255,255,255,.08);
-}
-
-.tool:first-of-type {
-    border-top: 0;
-
-    padding-top: 10px;
-}
-
-.tool.reverse {
-    grid-template-columns: 1.35fr .82fr;
-}
-
-.tool.reverse .tool-copy {
-    order: 2;
-}
-
-.tool.reverse .tool-media {
-    order: 1;
-}
-
-.tool-number {
-    display: block;
-
-    margin-bottom: 15px;
-
-    color: var(--green-light);
-
-    font-size: .78rem;
-
-    font-weight: 800;
-
-    letter-spacing: .13em;
-}
-
-.tool h3 {
-    margin-bottom: 16px;
-
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-
-    line-height: 1.12;
-
-    letter-spacing: -.03em;
-}
-
-.tool-copy > p {
-    color: #aebdb3;
-}
-
-.tool-list {
-    margin-top: 23px;
-
-    display: grid;
-
-    gap: 9px;
-
-    list-style: none;
-}
-
-.tool-list li {
-    color: #c2cec6;
-}
-
-.tool-list li::before {
-    content: "✓";
-
-    margin-right: 9px;
-
-    color: var(--green-light);
-
-    font-weight: 900;
-}
-
-.tool-media {
-    padding: 7px;
-
-    border: 1px solid #33443a;
-
-    border-radius: 13px;
-
-    background: #17231b;
-
-    box-shadow: 0 28px 70px rgba(0,0,0,.32);
-}
-
-.tool-media img {
-    display: block;
-
-    width: 100%;
-
-    border-radius: 7px;
-}
-
-
-/* =========================================================
-   USE CASES
-========================================================= */
-
-.use-cases {
-    background: white;
-}
-
-.use-grid {
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 15px;
-}
-
-.use-item {
-    padding: 24px;
-
-    border: 1px solid var(--border);
-
-    border-radius: 12px;
-
-    background: var(--background);
-}
-
-.use-item strong {
-    display: block;
-
-    margin-bottom: 5px;
-}
-
-.use-item p {
-    color: var(--muted);
-
-    font-size: .9rem;
-}
-
-
-/* =========================================================
-   PLATFORMS
-========================================================= */
-
-.platform-grid {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 22px;
-
-    max-width: 900px;
-
-    margin: auto;
-}
-
-.platform-card {
-    position: relative;
-
-    overflow: hidden;
-
-    padding: 38px;
-
-    background: white;
-
-    border: 1px solid var(--border);
-
-    border-radius: 15px;
-}
-
-.platform-card::after {
-    content: "";
-
-    position: absolute;
-
-    width: 130px;
-    height: 130px;
-
-    right: -45px;
-    top: -45px;
-
-    border-radius: 50%;
-
-    background: rgba(32,182,106,.07);
-}
-
-.platform-card h3 {
-    margin-bottom: 8px;
-
-    font-size: 1.5rem;
-}
-
-.platform-card p {
-    color: var(--muted);
-}
-
-.languages {
-    margin-top: 28px;
-
-    text-align: center;
-
-    color: var(--muted);
-}
-
-.languages strong {
-    color: var(--text);
-}
-
-
-/* =========================================================
-   SMARTSCREEN NOTICE
-========================================================= */
-
-.smartscreen {
-    padding: 15px 0 55px;
-}
-
-.smartscreen-box {
-    display: grid;
-
-    grid-template-columns: 1fr;
-    align-items: start;
-
-    gap: 24px;
-
-    padding: 36px;
-
-    background: white;
-
-    border: 1px solid var(--border);
-    border-left: 4px solid #d99a1b;
-
-    border-radius: 15px;
-}
-
-.smartscreen-text .section-kicker {
-    margin-bottom: 10px;
-}
-
-.smartscreen-text h2 {
-    margin-bottom: 14px;
-
-    font-size: 1.6rem;
-}
-
-.smartscreen-text p {
-    color: var(--muted);
-
-    margin-bottom: 14px;
-}
-
-.smartscreen-steps {
-    margin: 0 0 14px 20px;
-
-    color: var(--text);
-    font-weight: 600;
-}
-
-.smartscreen-steps li {
-    margin-bottom: 6px;
-}
-
-.smartscreen-note {
-    font-size: .88rem;
-
-    color: var(--muted);
-}
-
-.smartscreen-images {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-}
-
-.smartscreen-images img,
-.smartscreen-image-single img {
-    width: 100%;
-
-    border-radius: 10px;
-    border: 1px solid var(--border);
-
-    box-shadow: 0 8px 20px rgba(0,0,0,.06);
-}
-
-
-/* =========================================================
-   COMMUNITY
-========================================================= */
-
-.community {
-    background: #eef4f0;
-}
-
-.community-box {
-    max-width: 900px;
-
-    margin: auto;
-
-    padding: 48px;
-
-    text-align: center;
-
-    background: white;
-
-    border: 1px solid var(--border);
-
-    border-radius: 18px;
-}
-
-.community-description {
-    margin-top: 12px;
-
-    color: var(--muted);
-}
-
-.community-links {
-    margin-top: 25px;
-
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 10px;
-}
-
-.community-links a {
-    padding: 10px 16px;
-
-    border: 1px solid var(--border);
-
-    border-radius: 8px;
-
-    text-decoration: none;
-
-    font-weight: 700;
-}
-
-.community-links a:hover {
-    border-color: var(--green);
-
-    color: var(--green-dark);
-}
-
-
-/* =========================================================
-   SUPPORT / DONATION
-========================================================= */
-
-.support {
-    background: var(--background);
-}
-
-.support-grid {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 24px;
-
-    max-width: 900px;
-
-    margin: auto;
-}
-
-.support-card {
-    padding: 38px;
-
-    text-align: center;
-
-    background: white;
-
-    border: 1px solid var(--border);
-
-    border-radius: 16px;
-
-    transition:
-        transform .25s,
-        box-shadow .25s,
-        border-color .25s;
-}
-
-.support-card:hover {
-    transform: translateY(-4px);
-
-    border-color: rgba(32,182,106,.45);
-
-    box-shadow: 0 18px 45px rgba(19,49,31,.08);
-}
-
-.support-icon {
-    width: 60px;
-    height: 60px;
-
-    margin: 0 auto 20px;
-
-    display: grid;
-    place-items: center;
-
-    border-radius: 50%;
-
-    background: rgba(32,182,106,.1);
-
-    color: var(--green-dark);
-
-    font-size: 1.2rem;
-
-    font-weight: 900;
-}
-
-.support-card h3 {
-    margin-bottom: 10px;
-
-    font-size: 1.4rem;
-}
-
-.support-card p {
-    margin-bottom: 24px;
-
-    color: var(--muted);
-}
-
-.support-card .btn {
-    width: 100%;
-}
-
-.pix-image {
-    display: block;
-
-    width: 220px;
-
-    max-width: 100%;
-
-    margin: 20px auto 0;
-
-    border-radius: 12px;
-}
-
-.support-thanks {
-    max-width: 700px;
-
-    margin: 35px auto 0;
-
-    text-align: center;
-
-    color: var(--muted);
-}
-
-
-/* =========================================================
-   DOWNLOAD
-========================================================= */
-
-.download {
-    position: relative;
-
-    overflow: hidden;
-
-    text-align: center;
-
-    color: white;
-
-    background:
-        radial-gradient(
-            circle at 50% 0,
-            rgba(32,182,106,.24),
-            transparent 42%
-        ),
-
-        var(--dark);
-}
-
-.download .section-kicker {
-    color: var(--green-light);
-}
-
-.download h2 {
-    max-width: 760px;
-
-    margin: auto;
-
-    font-size: clamp(2.4rem, 5vw, 4rem);
-
-    line-height: 1.08;
-
-    letter-spacing: -.045em;
-}
-
-.download-description {
-    max-width: 680px;
-
-    margin: 20px auto 30px;
-
-    color: #b2c0b7;
-}
-
-.download-note {
-    margin-top: 22px;
-
-    color: #829188;
-
-    font-size: .85rem;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-    padding: 38px 0;
-
-    background: #060b08;
-
-    color: #849188;
-}
-
-.footer-inner {
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 25px;
-
-    align-items: center;
-}
-
-.footer-brand {
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    color: white;
-
-    font-weight: 800;
-}
-
-.footer-logo {
-    width: 75px;
-    height: 75px;
-
-    object-fit: cover;
-
-    border-radius: 8px;
-}
-
-.footer-links {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 20px;
-}
-
-.footer-links a {
-    color: #9aa79f;
-
-    text-decoration: none;
-
-    font-size: .88rem;
-}
-
-.footer-links a:hover {
-    color: var(--green-light);
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 950px) {
-
-    nav a:not(.nav-download) {
-        display: none;
-    }
-
-    .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .tool,
-    .tool.reverse {
-        grid-template-columns: 1fr;
-
-        gap: 35px;
-    }
-
-    .tool.reverse .tool-copy,
-    .tool.reverse .tool-media {
-        order: initial;
-    }
-
-    .use-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-
-@media (max-width: 650px) {
-
-    .container {
-        width: min(100% - 30px, var(--max-width));
-    }
-
-    .navbar {
-        min-height: 64px;
-    }
-
-    .brand-logo {
-        width: 42px;
-        height: 42px;
-    }
-
-    .nav-download {
-        display: none;
-    }
-
-    .hero {
-        padding-top: 75px;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.7rem, 13vw, 4rem);
-    }
-
-    .intro-items,
-    .features-grid,
-    .platform-grid,
-    .use-grid,
-    .support-grid,
-    .smartscreen-box,
-    .smartscreen-images {
-        grid-template-columns: 1fr;
-    }
-
-    .intro-item {
-        border-right: 0;
-
-        border-bottom: 1px solid var(--border);
-    }
-
-    .intro-item:last-child {
-        border-bottom: 0;
-    }
-
-    section {
-        padding: 70px 0;
-    }
-
-    .tool {
-        padding: 55px 0;
-    }
-
-    .community-box {
-        padding: 35px 22px;
-    }
-
-    .support-card {
-        padding: 32px 22px;
-    }
-
-    .footer-inner {
-        flex-direction: column;
-
-        text-align: center;
-    }
-
-    .footer-links {
-        justify-content: center;
-    }
-
-}
-
-</style> </head>
-  <body>
-    <!-- =====================================================
-     HEADER===================================================== -->
-    <header>
-      <div class="container navbar"> <a href="#" class="brand"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Logo.png"
-            alt="ScanBus-BR Logo" class="brand-logo" style="height: 58px; width: 58px;">
-          <div>&nbsp;ScanBus<span>-BR</span> </div>
-        </a>
-        <nav> <a href="#features"> Features </a> <a href="#tools"> Tools </a>
-          <a href="#platforms"> Platforms </a> <a href="#community"> Community
-          </a> <a href="#support"> Support </a> <a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">
-            GitHub </a> <a class="nav-download" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">
-            Download </a> </nav>
-      </div>
-    </header>
-    <main>
-      <!-- =====================================================
-     HERO===================================================== -->
-      <section class="hero">
-        <div class="container hero-content">
-          <div class="eyebrow"> Free Modbus Toolkit for Windows and Linux </div>
-          <h1> The Swiss Army Knife for <span> Modbus Networks </span> </h1>
-          <p class="hero-description"> Analyze, simulate, monitor and
-            troubleshoot Modbus networks with a complete collection of
-            engineering tools in one portable application. </p>
-          <div class="buttons"> <a class="btn btn-primary download-latest" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">
-              Download Latest Release </a> <a class="btn btn-secondary" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">
-              View on GitHub </a> </div>
-          <div class="latest-version" style="margin-top:18px;color:#bdcbc2"><strong>Latest
-              Version:</strong> <span id="ultima-versao">Loading...</span><br>
-            <span id="release-data"></span></div>
-          <div class="trust-row"> <span> Completely Free </span> <span> No
-              Ads </span> <span> No Installation </span> <span> Portable </span>
-          </div>
-          <div class="hero-window"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scanbus-BR-linux.png"
-              alt="ScanBus-BR running on Linux"> </div>
-        </div>
-      </section>
-      <!-- =====================================================
-     PRODUCT SUMMARY===================================================== -->
-      <div class="intro-strip">
-        <div class="container intro-items">
-          <div class="intro-item"> <strong> Modbus RTU </strong> <span>
-              Serial communication </span> </div>
-          <div class="intro-item"> <strong> Modbus TCP/IP </strong> <span>
-              Ethernet communication </span> </div>
-          <div class="intro-item"> <strong> RTU over TCP/IP </strong> <span>
-              Serial frames over TCP </span> </div>
-          <div class="intro-item"> <strong> Windows + Linux </strong> <span>
-              Portable 64-bit application </span> </div>
-        </div>
-      </div>
-      <!-- =====================================================
-     SMARTSCREEN NOTICE===================================================== -->
-      <section id="smartscreen" class="smartscreen">
-        <div class="container">
-          <div class="smartscreen-box">
-            <div class="smartscreen-text"> <span class="section-kicker">
-                Windows Users </span>
-              <h2> Windows SmartScreen Warning </h2>
-              <p> ScanBus-BR is distributed free of charge and does not include
-                a commercial code-signing certificate, so Windows SmartScreen
-                may display a warning the first time you run the application.
-                This is expected and does not indicate malware. </p>
-              <ol class="smartscreen-steps">
-                <li> Click <strong> More info </strong> </li>
-                <li> Click <strong> Run anyway </strong> </li>
-              </ol>
-              <p class="smartscreen-note"> After the first execution, Windows
-                will remember your choice. </p>
-            </div>
-            <div class="smartscreen-images"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Windows%20smartscreen%2001.png"
-                alt="Windows SmartScreen warning - click More info" loading="lazy">
-              <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Windows%20smartscreen%2002.png"
-                alt="Windows SmartScreen warning - click Run anyway" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- =====================================================
-     SMART APP CONTROL (WINDOWS 11)===================================================== -->
-      <section id="smart-app-control" class="smartscreen">
-        <div class="container">
-          <div class="smartscreen-box">
-            <div class="smartscreen-text"> <span class="section-kicker">
-                Windows 11 Users </span>
-              <h2> Smart App Control (Windows 11) </h2>
-              <p> Windows 11 includes an additional layer of protection against
-                very new or unsigned applications. Since Scanbus-BR is frequently
-                updated, "Smart App Control" may block the use of Scanbus-BR.
-                Below, you will find a guide (in English) on how to disable
-                this feature. </p>
-            </div>
-            <div class="smartscreen-image-single"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/smartapp.png"
-                alt="How to Turn Off Smart App Control in Windows 11" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- =====================================================
-     FEATURES===================================================== -->
-      <section id="features">
-        <div class="container">
-          <div class="section-heading"> <span class="section-kicker"> Complete
-              toolkit </span>
-            <h2> One application. Multiple professional Modbus tools. </h2>
-            <p> Built for commissioning, diagnostics, troubleshooting, reverse
-              engineering, protocol learning and embedded firmware development.
-            </p>
-          </div>
-          <div class="features-grid">
-            <article class="feature-card">
-              <div class="feature-icon"> ⇄ </div>
-              <h3> Modbus - Master / Cliente</h3>
-              <p> Communicate using RTU, TCP/IP and RTU over TCP/IP. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ⌕ </div>
-              <h3> Sniffer </h3>
-              <p> Passively monitor communication on existing Modbus networks. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ◉ </div>
-              <h3> Slave Simulator And Server Simulator</h3>
-              <p> Simulate Modbus devices, memory and exception responses. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ⌁ </div>
-              <h3> Device Scanners </h3>
-              <p> Discover devices, serial settings, addresses and TCP
-                endpoints. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ▥ </div>
-              <h3> Traffic Analyzer </h3>
-              <p> Inspect communication activity, valid frames and errors in
-                real time. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ⌁ </div>
-              <h3> Time Graph </h3>
-              <p> Plot register values over time and monitor dynamic processes.
-              </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ✓ </div>
-              <h3> CRC Validation </h3>
-              <p> Validate RTU frames and quickly identify corrupted messages. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> ≡ </div>
-              <h3> Activity Logging </h3>
-              <p> Record communication sessions for troubleshooting and
-                analysis. </p>
-            </article>
-            <article class="feature-card">
-              <div class="feature-icon"> 123 </div>
-              <h3> Multiple Data Formats </h3>
-              <p> Work with multiple numeric formats and universal register
-                tables. </p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <!-- =====================================================
-     TOOLS===================================================== -->
-      <section id="tools" class="showcase">
-        <div class="container">
-          <div class="section-heading"> <span class="section-kicker">
-              Engineering tools </span>
-            <h2> Built for real-world Modbus diagnostics. </h2>
-            <p> Go beyond basic register reading with dedicated tools for
-              discovering, analyzing and troubleshooting industrial devices. </p>
-          </div>
-          <!-- TRAFFIC ANALYZER -->
-          <article class="tool">
-            <div class="tool-copy"> <span class="tool-number"> 01 — ANALYZE </span>
-              <h3> Traffic Data Analyzer </h3>
-              <p> View Modbus communication in real time and isolate
-                intermittent communication problems without digging through raw
-                logs manually. </p>
-              <ul class="tool-list">
-                <li> Valid frame and error filtering </li>
-                <li> Real-time communication diagnostics </li>
-                <li> Search and data highlighting </li>
-                <li> CSV data export </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Traffic_Data.png"
-                alt="ScanBus-BR Traffic Data Analyzer" loading="lazy"> </div>
-          </article>
-          <!-- DEVICE SCANNER -->
-          <article class="tool reverse">
-            <div class="tool-copy"> <span class="tool-number"> 02 — DISCOVER </span>
-              <h3> Device Scanner </h3>
-              <p> Discover Modbus devices and explore supported functions and
-                accessible register areas automatically. </p>
-              <ul class="tool-list">
-                <li> Device ID scanning </li>
-                <li> Function Code discovery </li>
-                <li> Register Address scanning </li>
-                <li> Exception response detection </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scan_Device.png"
-                alt="ScanBus-BR Device Scanner" loading="lazy"> </div>
-          </article>
-          <!-- SERIAL RTU SCANNER -->
-          <article class="tool">
-            <div class="tool-copy"> <span class="tool-number"> 03 — IDENTIFY </span>
-              <h3> Serial RTU Scanner </h3>
-              <p> Connect to an unknown Modbus RTU device and automatically
-                search for the serial parameters required for communication. </p>
-              <ul class="tool-list">
-                <li> Baud Rate scanning </li>
-                <li> Parity and Stop Bits discovery </li>
-                <li> Slave ID scanning </li>
-                <li> CRC response validation </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scan_RTU.png"
-                alt="ScanBus-BR Serial RTU Scanner" loading="lazy"> </div>
-          </article>
-          <!-- TCP SCANNER -->
-          <article class="tool reverse">
-            <div class="tool-copy"> <span class="tool-number"> 04 — FIND </span>
-              <h3> TCP/IP Scanner </h3>
-              <p> Search the local network for Modbus TCP devices when the
-                target IP address or communication port is unknown. </p>
-              <ul class="tool-list">
-                <li> IP address scanning </li>
-                <li> TCP port scanning </li>
-                <li> Device ID detection </li>
-                <li> Modbus response validation </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scan_TCP.png"
-                alt="ScanBus-BR TCP IP Scanner" loading="lazy"> </div>
-          </article>
-          <!-- TIME GRAPH -->
-          <article class="tool">
-            <div class="tool-copy"> <span class="tool-number"> 05 — VISUALIZE </span>
-              <h3> Time Graph </h3>
-              <p> Plot Modbus register values over time to visualize trends,
-                oscillations and dynamic system behavior. </p>
-              <ul class="tool-list">
-                <li> Up to 8 independent traces </li>
-                <li> Automatic or manual scaling </li>
-                <li> Multiplication factor and offset </li>
-                <li> Configurable time scale </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Graphic_time_1.png"
-                alt="ScanBus-BR Time Graph" loading="lazy"> </div>
-          </article>
-          <!-- WIDE VISION -->
-          <article class="tool reverse">
-            <div class="tool-copy"> <span class="tool-number"> 06 — REVERSE
-                ENGINEER </span>
-              <h3> Wide Vision </h3>
-              <p> Monitor large memory areas and quickly identify which
-                registers change while interacting with a device. </p>
-              <ul class="tool-list">
-                <li> Large register area monitoring </li>
-                <li> Automatic change detection </li>
-                <li> Visual register highlighting </li>
-                <li> Ideal for reverse engineering </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/wide_vision_1.png"
-                alt="ScanBus-BR Wide Vision" loading="lazy"> </div>
-          </article>
-          <!-- SNIFFER -->
-          <article class="tool">
-            <div class="tool-copy"> <span class="tool-number"> 07 — MONITOR </span>
-              <h3> Integrated Modbus&nbsp; Sniffer </h3>
-              <p> Passively monitor communication between an existing Modbus
-                Master and one or more Slave devices. </p>
-              <ul class="tool-list">
-                <li> Real-time frame monitoring </li>
-                <li> Master and Slave identification </li>
-                <li> CRC validation </li>
-                <li> Communication diagnostics </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Sniffer_SPY_Merge.png"
-                alt="ScanBus-BR Modbus RTU Sniffer" loading="lazy"> </div>
-          </article>
-          <!-- SLAVE SIMULATOR -->
-          <article class="tool reverse">
-            <div class="tool-copy"> <span class="tool-number"> 08 — SIMULATE </span>
-              <h3> Internal Slave / Server Simulator </h3>
-              <p> Emulate Modbus Slave devices directly inside ScanBus-BR for
-                PLC, software and embedded firmware development. </p>
-              <ul class="tool-list">
-                <li> Editable Slave / Server memory </li>
-                <li> Standard Modbus functions </li>
-                <li> Exception response simulation </li>
-                <li> Communication error simulation </li>
-              </ul>
-            </div>
-            <div class="tool-media"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Table_Slave.png"
-                alt="ScanBus-BR Internal Slave Simulator" loading="lazy"> </div>
-          </article>
-        </div>
-      </section>
-      <!-- =====================================================
-     USE CASES===================================================== -->
-      <section class="use-cases">
-        <div class="container">
-          <div class="section-heading"> <span class="section-kicker"> Designed
-              for the field </span>
-            <h2> From development bench to industrial maintenance. </h2>
-          </div>
-          <div class="use-grid">
-            <div class="use-item"> <strong> Industrial Automation </strong>
-              <p> Test and diagnose communication with PLCs and industrial
-                equipment. </p>
-            </div>
-            <div class="use-item"> <strong> PLC Commissioning </strong>
-              <p> Validate registers, communication parameters and device
-                responses. </p>
-            </div>
-            <div class="use-item"> <strong> Embedded Development </strong>
-              <p> Develop and validate Modbus firmware without additional test
-                equipment. </p>
-            </div>
-            <div class="use-item"> <strong> Industrial Maintenance </strong>
-              <p> Find intermittent communication faults and unknown device
-                configurations. </p>
-            </div>
-            <div class="use-item"> <strong> Reverse Engineering </strong>
-              <p> Discover registers and observe device behavior without
-                documentation. </p>
-            </div>
-            <div class="use-item"> <strong> Technical Support </strong>
-              <p> Reproduce communication problems and analyze protocol
-                behavior. </p>
-            </div>
-            <div class="use-item"> <strong> Protocol Learning </strong>
-              <p> Explore Modbus frames, functions, exceptions and communication
-                flow. </p>
-            </div>
-            <div class="use-item"> <strong> Educational Use </strong>
-              <p> Learn and demonstrate Modbus communication using practical
-                tools. </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- =====================================================
-     PLATFORMS===================================================== -->
-      <section id="platforms">
-        <div class="container">
-          <div class="section-heading"> <span class="section-kicker"> Portable
-              application </span>
-            <h2> Run it. Connect. Start working. </h2>
-            <p> No installer and no complicated setup. Extract the package and
-              start using ScanBus-BR. </p>
-          </div>
-          <div class="platform-grid">
-            <article class="platform-card">
-              <h3> Windows </h3>
-              <p> Compatible with Windows 7, Windows 10 and Windows 11 — 64-bit.
-              </p>
-            </article>
-            <article class="platform-card">
-              <h3> Linux </h3>
-              <p> 64-bit Linux support with compatibility across most
-                distributions. </p>
-            </article>
-          </div>
-          <p class="languages"> <strong> Available languages: </strong>
-            English · Português · Español · Italiano </p>
-        </div>
-      </section>
-      <!-- =====================================================
-     COMMUNITY===================================================== -->
-      <section id="community" class="community">
-        <div class="container">
-          <div class="community-box"> <span class="section-kicker"> Community </span>
-            <h2> Questions, ideas or feedback? </h2>
-            <p class="community-description"> Join the ScanBus-BR community,
-              report issues, discuss Modbus and help improve the project. </p>
-            <div class="community-links"> <a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/discussions"
-                target="_blank" rel="noopener noreferrer"> GitHub Discussions </a>
-              <a href="https://chat.whatsapp.com/D8ZMNuLCYgLK8Eeg8LdmF6" target="_blank"
-                rel="noopener noreferrer"> WhatsApp " Português" </a> <a href="https://chat.whatsapp.com/JjndsgL4jXF7VfToQ3cuBN"
-                target="_blank" rel="noopener noreferrer"> WhatsApp "English /
-                Español" </a> <a href="https://t.me/Scanbus_br" target="_blank"
-                rel="noopener noreferrer"> Telegram </a> <a href="https://www.youtube.com/channel/UCU19Zzi0tI-7OPVz2x3Vh9Q"
-                target="_blank" rel="noopener noreferrer"> YouTube </a> </div>
-          </div>
-        </div>
-      </section>
-      <!-- =====================================================
-     SUPPORT THE PROJECT / DONATION===================================================== -->
-      <section id="support" class="support">
-        <div class="container">
-          <div class="section-heading"> <span class="section-kicker"> Support
-              the Project </span>
-            <h2> Help keep ScanBus-BR free for everyone. </h2>
-            <p> ScanBus-BR is an independent project developed and maintained
-              during my free time. The software is completely free, with no
-              advertisements, subscriptions, paid versions or hidden features. </p>
-          </div>
-          <div class="support-grid">
-            <!-- PAYPAL -->
-            <article class="support-card">
-              <div class="support-icon"> $ </div>
-              <h3> Donate via PayPal </h3>
-              <p> Support the development of ScanBus-BR with a secure donation
-                through PayPal. </p>
-              <a class="btn btn-primary download-latest" href="https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N"
-                target="_blank" rel="noopener noreferrer"> Donate with PayPal </a>
-            </article>
-            <!-- PIX -->
-            <article class="support-card">
-              <div class="support-icon"> PIX </div>
-              <h3> Donate via PIX </h3>
-              <p> For users in Brazil, you can support the project directly
-                using PIX. </p>
-              <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Pix_ScanBus-BR.jpeg"
-                alt="ScanBus-BR PIX Donation QR Code" class="pix-image" loading="lazy">
-            </article>
-          </div>
-          <p class="support-thanks"> If ScanBus-BR has helped you solve a
-            problem or saved valuable development time, consider supporting the
-            project. Every contribution helps fund future improvements and new
-            features. <br>
-            <br>
-            <strong> Thank you for helping keep ScanBus-BR free for everyone. ❤️
-            </strong> </p>
-        </div>
-      </section>
-      <!-- =====================================================
-     DOWNLOAD===================================================== -->
-      <section id="download" class="download">
-        <div class="container"> <span class="section-kicker"> Get ScanBus-BR </span>
-          <h2> A complete Modbus toolkit. Completely free. </h2>
-          <p class="download-description"> Freeware. No advertisements. No
-            bundled software. No installation required. Download the latest
-            portable release for Windows or Linux. </p>
-          <div class="buttons"> <a class="btn btn-primary download-latest" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">
-              Download Latest Release </a> <a class="btn btn-secondary" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">
-              View Project on GitHub </a> </div>
-          <p class="download-note"> Downloads are distributed through the
-            official GitHub Releases page. </p>
-        </div>
-      </section>
-    </main>
-    <!-- =====================================================
-     FOOTER===================================================== -->
-    <footer>
-      <div class="container footer-inner">
-        <div>
-          <div class="footer-brand"> <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Logo.png"
-              alt="ScanBus-BR Logo" class="footer-logo">&nbsp; <span>
-              ScanBus-BR </span> </div>
-          <small> Free Modbus Toolkit for Windows and Linux </small> </div>
-        <div class="footer-links"> <a href="#features"> Features </a> <a href="#tools">
-            Tools </a> <a href="#platforms"> Platforms </a> <a href="#support">
-            Support </a> <a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">
-            GitHub </a> </div>
-      </div>
-    </footer>
-    <script>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DV859EX9F2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DV859EX9F2');
+</script>
+<title>Software Modbus Simulator and Sniffer Modbus RTU</title>
+<meta name="description" content="Modbus simulator software and Sniffer Modbus, completely free (freeware), the most complete in GUI mode for Linux.">
+<meta name="keywords" content="Modbus, Master, Client, Cliente , software, firmware, Simulator, Simulador, Sniffer, RTU, Server ">
+<meta name="robots" content="">
+<meta name="revisit-after" content="1 day">
+<meta name="language" content="Portuguese">
+<meta name="generator" content="Bluefish 2.2.14">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.scanbus.com.br">
+<meta content="Rodrigo F. Hernandes" name="author">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Logo.png">
+<style>
+:root{--green:#20b66a;--green-light:#47dc8e;--green-dark:#12834b;--dark:#09110d;--dark-2:#0e1a13;--dark-3:#14231a;--surface:#fff;--background:#f5f8f6;--text:#18251d;--muted:#66736b;--border:#dce6df;--max-width:1200px}
+/* RESET */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--background);color:var(--text);line-height:1.65}
+img{max-width:100%}
+a{color:inherit}
+.container{width:min(var(--max-width),calc(100% - 48px));margin:auto}
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:rgba(9,17,13,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:1.35rem;font-weight:800}
+.brand-logo{width:50px;height:50px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.12);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.brand span{color:var(--green-light)}
+nav{display:flex;align-items:center;gap:24px}
+nav a{color:#cbd7cf;text-decoration:none;font-size:.92rem;font-weight:600;transition:color .2s}
+nav a:hover{color:#fff}
+.nav-download{padding:9px 16px;border-radius:7px;background:var(--green);color:#fff!important}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:105px 0 80px;color:#fff;background:radial-gradient(circle at 75% 15%,rgba(32,182,106,.24),transparent 30%),radial-gradient(circle at 15% 60%,rgba(32,182,106,.09),transparent 25%),linear-gradient(145deg,#08100c 0%,#102018 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:50px 50px;mask-image:linear-gradient(to bottom,black,transparent)}
+.hero-content{position:relative;z-index:1;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;padding:7px 15px;border:1px solid rgba(71,220,142,.3);border-radius:999px;background:rgba(71,220,142,.08);color:var(--green-light);font-size:.86rem;font-weight:700}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green-light);box-shadow:0 0 12px var(--green-light)}
+.hero h1{max-width:1000px;margin:auto;font-size:clamp(3rem,7vw,5.8rem);line-height:1.02;letter-spacing:-.055em}
+.hero h1 span{color:var(--green-light)}
+.hero-description{max-width:790px;margin:27px auto 34px;color:#bdcbc2;font-size:clamp(1.05rem,2vw,1.22rem)}
+/* BUTTONS */
+.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 23px;border-radius:8px;text-decoration:none;font-weight:750;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 12px 35px rgba(32,182,106,.22)}
+.btn-primary:hover{background:var(--green-light)}
+.btn-secondary{color:#fff;border:1px solid #526158;background:rgba(255,255,255,.035)}
+.btn-secondary:hover{border-color:#829188;background:rgba(255,255,255,.07)}
+.btn-store{gap:10px;background:#fff;color:#111;border:1px solid #fff;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+.btn-store:hover{background:#e9f1ec}
+.btn-store svg{width:20px;height:20px;flex:none}
+.trust-row{margin-top:32px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;color:#91a197;font-size:.88rem}
+.trust-row span::before{content:"✓";color:var(--green-light);margin-right:7px}
+.hero-window{position:relative;max-width:1080px;margin:70px auto 0;padding:8px;border:1px solid #35463c;border-radius:15px;background:#18251d;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.hero-window img{display:block;width:100%;border-radius:9px}
+/* INTRO STRIP */
+.intro-strip{padding:28px 0;background:#fff;border-bottom:1px solid var(--border)}
+.intro-items{display:grid;grid-template-columns:repeat(4,1fr)}
+.intro-item{padding:10px 25px;text-align:center;border-right:1px solid var(--border)}
+.intro-item:last-child{border-right:0}
+.intro-item strong{display:block;font-size:1.05rem}
+.intro-item span{color:var(--muted);font-size:.88rem}
+/* COMMON SECTIONS */
+section{padding:95px 0}
+.section-heading{max-width:760px;margin:0 auto 55px;text-align:center}
+.section-kicker{display:block;margin-bottom:10px;color:var(--green-dark);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.section-heading h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.035em}
+.section-heading p{margin-top:16px;color:var(--muted);font-size:1.05rem}
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{padding:28px;background:#fff;border:1px solid var(--border);border-radius:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(32,182,106,.45);box-shadow:0 18px 45px rgba(19,49,31,.08)}
+.feature-icon{width:45px;height:45px;margin-bottom:18px;display:grid;place-items:center;border-radius:10px;background:rgba(32,182,106,.1);color:var(--green-dark);font-size:1.2rem;font-weight:900}
+.feature-card h3{margin-bottom:8px;font-size:1.1rem}
+.feature-card p{color:var(--muted);font-size:.94rem}
+/* TOOLS SHOWCASE */
+.showcase{background:var(--dark);color:#fff}
+.showcase .section-kicker{color:var(--green-light)}
+.showcase .section-heading p{color:#a9b8ae}
+.tool{display:grid;grid-template-columns:.82fr 1.35fr;gap:65px;align-items:center;padding:75px 0;border-top:1px solid rgba(255,255,255,.08)}
+.tool:first-of-type{border-top:0;padding-top:10px}
+.tool.reverse{grid-template-columns:1.35fr .82fr}
+.tool.reverse .tool-copy{order:2}
+.tool.reverse .tool-media{order:1}
+.tool-number{display:block;margin-bottom:15px;color:var(--green-light);font-size:.78rem;font-weight:800;letter-spacing:.13em}
+.tool h3{margin-bottom:16px;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.12;letter-spacing:-.03em}
+.tool-copy>p{color:#aebdb3}
+.tool-list{margin-top:23px;display:grid;gap:9px;list-style:none}
+.tool-list li{color:#c2cec6}
+.tool-list li::before{content:"✓";margin-right:9px;color:var(--green-light);font-weight:900}
+.tool-media{padding:7px;border:1px solid #33443a;border-radius:13px;background:#17231b;box-shadow:0 28px 70px rgba(0,0,0,.32)}
+.tool-media img{display:block;width:100%;border-radius:7px}
+/* USE CASES */
+.use-cases{background:#fff}
+.use-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.use-item{padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--background)}
+.use-item strong{display:block;margin-bottom:5px}
+.use-item p{color:var(--muted);font-size:.9rem}
+/* PLATFORMS */
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:auto}
+.platform-card{position:relative;overflow:hidden;padding:38px;background:#fff;border:1px solid var(--border);border-radius:15px}
+.platform-card::after{content:"";position:absolute;width:130px;height:130px;right:-45px;top:-45px;border-radius:50%;background:rgba(32,182,106,.07)}
+.platform-card h3{margin-bottom:8px;font-size:1.5rem}
+.platform-card p{color:var(--muted)}
+.platform-card a{color:var(--green-dark);font-weight:700}
+.languages{margin-top:28px;text-align:center;color:var(--muted)}
+.languages strong{color:var(--text)}
+/* COMMUNITY */
+.community{background:#eef4f0}
+.community-box{max-width:900px;margin:auto;padding:48px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:18px}
+.community-description{margin-top:12px;color:var(--muted)}
+.community-links{margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.community-links a{padding:10px 16px;border:1px solid var(--border);border-radius:8px;text-decoration:none;font-weight:700}
+.community-links a:hover{border-color:var(--green);color:var(--green-dark)}
+/* SUPPORT / DONATION */
+.support{background:var(--background)}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:auto}
+.support-card{padding:38px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:16px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.support-card:hover{transform:translateY(-4px);border-color:rgba(32,182,106,.45);box-shadow:0 18px 45px rgba(19,49,31,.08)}
+.support-icon{width:60px;height:60px;margin:0 auto 20px;display:grid;place-items:center;border-radius:50%;background:rgba(32,182,106,.1);color:var(--green-dark);font-size:1.2rem;font-weight:900}
+.support-card h3{margin-bottom:10px;font-size:1.4rem}
+.support-card p{margin-bottom:24px;color:var(--muted)}
+.support-card .btn{width:100%}
+.pix-image{display:block;width:220px;max-width:100%;margin:20px auto 0;border-radius:12px}
+.support-thanks{max-width:700px;margin:35px auto 0;text-align:center;color:var(--muted)}
+/* DOWNLOAD */
+.download{position:relative;overflow:hidden;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,rgba(32,182,106,.24),transparent 42%),var(--dark)}
+.download .section-kicker{color:var(--green-light)}
+.download h2{max-width:760px;margin:auto;font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;letter-spacing:-.045em}
+.download-description{max-width:680px;margin:20px auto 30px;color:#b2c0b7}
+.download-note{margin-top:22px;color:#829188;font-size:.85rem}
+/* FOOTER */
+footer{padding:38px 0;background:#060b08;color:#849188}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center}
+.footer-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800}
+.footer-logo{width:75px;height:75px;object-fit:cover;border-radius:8px}
+.footer-links{display:flex;flex-wrap:wrap;gap:20px}
+.footer-links a{color:#9aa79f;text-decoration:none;font-size:.88rem}
+.footer-links a:hover{color:var(--green-light)}
+/* RESPONSIVE */
+@media (max-width:950px){
+nav a:not(.nav-download){display:none}
+.features-grid{grid-template-columns:repeat(2,1fr)}
+.tool,.tool.reverse{grid-template-columns:1fr;gap:35px}
+.tool.reverse .tool-copy,.tool.reverse .tool-media{order:initial}
+.use-grid{grid-template-columns:repeat(2,1fr)}
+.platform-grid{grid-template-columns:1fr}
+}
+@media (max-width:650px){
+.container{width:min(100% - 30px,var(--max-width))}
+.navbar{min-height:64px}
+.brand-logo{width:42px;height:42px}
+.nav-download{display:none}
+.hero{padding-top:75px}
+.hero h1{font-size:clamp(2.7rem,13vw,4rem)}
+.intro-items,.features-grid,.platform-grid,.use-grid,.support-grid{grid-template-columns:1fr}
+.intro-item{border-right:0;border-bottom:1px solid var(--border)}
+.intro-item:last-child{border-bottom:0}
+section{padding:70px 0}
+.tool{padding:55px 0}
+.community-box{padding:35px 22px}
+.support-card{padding:32px 22px}
+.footer-inner{flex-direction:column;text-align:center}
+.footer-links{justify-content:center}
+.btn-store,.buttons .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+<div class="container navbar">
+<a href="#" class="brand"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Logo.png" alt="ScanBus-BR Logo" class="brand-logo" style="height:58px;width:58px;"><div>&nbsp;ScanBus<span>-BR</span></div></a>
+<nav>
+<a href="#features">Features</a> <a href="#tools">Tools</a> <a href="#platforms">Platforms</a> <a href="#community">Community</a> <a href="#support">Support</a>
+<a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">GitHub</a>
+<a class="nav-download" href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare" target="_blank" rel="noopener noreferrer">Get it on Microsoft Store</a>
+</nav>
+</div>
+</header>
+<main>
+<!-- HERO -->
+<section class="hero">
+<div class="container hero-content">
+<div class="eyebrow">Free Modbus Toolkit for Windows and Linux</div>
+<h1>The Swiss Army Knife for <span>Modbus Networks</span></h1>
+<p class="hero-description">Analyze, simulate, monitor and troubleshoot Modbus networks with a complete collection of engineering tools in one application.</p>
+<div class="buttons">
+<a class="btn btn-store" href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Get it from Microsoft Store</a>
+<a class="btn btn-primary download-latest" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">Download Latest Release</a>
+<a class="btn btn-secondary" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">View on GitHub</a>
+</div>
+<div class="latest-version" style="margin-top:18px;color:#bdcbc2"><strong>Latest Version:</strong> <span id="ultima-versao">Loading...</span><br><span id="release-data"></span></div>
+<div class="trust-row"><span>Completely Free</span> <span>No Ads</span> <span>Portable for Linux, XP, 7 and 8</span> <span>MSIX / Microsoft Store for Windows 10 and 11</span></div>
+<div class="hero-window"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scanbus-BR-linux.png" alt="ScanBus-BR running on Linux"></div>
+</div>
+</section>
+<!-- PRODUCT SUMMARY -->
+<div class="intro-strip">
+<div class="container intro-items">
+<div class="intro-item"><strong>Modbus RTU</strong> <span>Serial communication</span></div>
+<div class="intro-item"><strong>Modbus TCP/IP</strong> <span>Ethernet communication</span></div>
+<div class="intro-item"><strong>RTU over TCP/IP</strong> <span>Serial frames over TCP</span></div>
+<div class="intro-item"><strong>Windows + Linux</strong> <span>64-bit: MSIX or portable</span></div>
+</div>
+</div>
+<!-- FEATURES -->
+<section id="features">
+<div class="container">
+<div class="section-heading"><span class="section-kicker">Complete toolkit</span>
+<h2>One application. Multiple professional Modbus tools.</h2>
+<p>Built for commissioning, diagnostics, troubleshooting, reverse engineering, protocol learning and embedded firmware development.</p></div>
+<div class="features-grid">
+<article class="feature-card"><div class="feature-icon">⇄</div><h3>Modbus - Master / Cliente</h3><p>Communicate using RTU, TCP/IP and RTU over TCP/IP.</p></article>
+<article class="feature-card"><div class="feature-icon">⌕</div><h3>Sniffer</h3><p>Passively monitor communication on existing Modbus networks.</p></article>
+<article class="feature-card"><div class="feature-icon">◉</div><h3>Slave Simulator And Server Simulator</h3><p>Simulate Modbus devices, memory and exception responses.</p></article>
+<article class="feature-card"><div class="feature-icon">⌁</div><h3>Device Scanners</h3><p>Discover devices, serial settings, addresses and TCP endpoints.</p></article>
+<article class="feature-card"><div class="feature-icon">▥</div><h3>Traffic Analyzer</h3><p>Inspect communication activity, valid frames and errors in real time.</p></article>
+<article class="feature-card"><div class="feature-icon">⌁</div><h3>Time Graph</h3><p>Plot register values over time and monitor dynamic processes.</p></article>
+<article class="feature-card"><div class="feature-icon">✓</div><h3>CRC Validation</h3><p>Validate RTU frames and quickly identify corrupted messages.</p></article>
+<article class="feature-card"><div class="feature-icon">≡</div><h3>Activity Logging</h3><p>Record communication sessions for troubleshooting and analysis.</p></article>
+<article class="feature-card"><div class="feature-icon">123</div><h3>Multiple Data Formats</h3><p>Work with multiple numeric formats and universal register tables.</p></article>
+</div>
+</div>
+</section>
+<!-- TOOLS -->
+<section id="tools" class="showcase">
+<div class="container">
+<div class="section-heading"><span class="section-kicker">Engineering tools</span>
+<h2>Built for real-world Modbus diagnostics.</h2>
+<p>Go beyond basic register reading with dedicated tools for discovering, analyzing and troubleshooting industrial devices.</p></div>
+<!-- TRAFFIC ANALYZER -->
+<article class="tool">
+<div class="tool-copy"><span class="tool-number">01 — ANALYZE</span><h3>Traffic Data Analyzer</h3>
+<p>View Modbus communication in real time and isolate intermittent communication problems without digging through raw logs manually.</p>
+<ul class="tool-list"><li>Valid frame and error filtering</li><li>Real-time communication diagnostics</li><li>Search and data highlighting</li><li>CSV data export</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Traffic_Data.png" alt="ScanBus-BR Traffic Data Analyzer" loading="lazy"></div>
+</article>
+<!-- DEVICE SCANNER -->
+<article class="tool reverse">
+<div class="tool-copy"><span class="tool-number">02 — DISCOVER</span><h3>Device Scanner</h3>
+<p>Discover Modbus devices and explore supported functions and accessible register areas automatically.</p>
+<ul class="tool-list"><li>Device ID scanning</li><li>Function Code discovery</li><li>Register Address scanning</li><li>Exception response detection</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scan_Device.png" alt="ScanBus-BR Device Scanner" loading="lazy"></div>
+</article>
+<!-- SERIAL RTU SCANNER -->
+<article class="tool">
+<div class="tool-copy"><span class="tool-number">03 — IDENTIFY</span><h3>Serial RTU Scanner</h3>
+<p>Connect to an unknown Modbus RTU device and automatically search for the serial parameters required for communication.</p>
+<ul class="tool-list"><li>Baud Rate scanning</li><li>Parity and Stop Bits discovery</li><li>Slave ID scanning</li><li>CRC response validation</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scan_RTU.png" alt="ScanBus-BR Serial RTU Scanner" loading="lazy"></div>
+</article>
+<!-- TCP SCANNER -->
+<article class="tool reverse">
+<div class="tool-copy"><span class="tool-number">04 — FIND</span><h3>TCP/IP Scanner</h3>
+<p>Search the local network for Modbus TCP devices when the target IP address or communication port is unknown.</p>
+<ul class="tool-list"><li>IP address scanning</li><li>TCP port scanning</li><li>Device ID detection</li><li>Modbus response validation</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scan_TCP.png" alt="ScanBus-BR TCP IP Scanner" loading="lazy"></div>
+</article>
+<!-- TIME GRAPH -->
+<article class="tool">
+<div class="tool-copy"><span class="tool-number">05 — VISUALIZE</span><h3>Time Graph</h3>
+<p>Plot Modbus register values over time to visualize trends, oscillations and dynamic system behavior.</p>
+<ul class="tool-list"><li>Up to 8 independent traces</li><li>Automatic or manual scaling</li><li>Multiplication factor and offset</li><li>Configurable time scale</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Graphic_time_1.png" alt="ScanBus-BR Time Graph" loading="lazy"></div>
+</article>
+<!-- WIDE VISION -->
+<article class="tool reverse">
+<div class="tool-copy"><span class="tool-number">06 — REVERSE ENGINEER</span><h3>Wide Vision</h3>
+<p>Monitor large memory areas and quickly identify which registers change while interacting with a device.</p>
+<ul class="tool-list"><li>Large register area monitoring</li><li>Automatic change detection</li><li>Visual register highlighting</li><li>Ideal for reverse engineering</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/wide_vision_1.png" alt="ScanBus-BR Wide Vision" loading="lazy"></div>
+</article>
+<!-- SNIFFER -->
+<article class="tool">
+<div class="tool-copy"><span class="tool-number">07 — MONITOR</span><h3>Integrated Modbus&nbsp; Sniffer</h3>
+<p>Passively monitor communication between an existing Modbus Master and one or more Slave devices.</p>
+<ul class="tool-list"><li>Real-time frame monitoring</li><li>Master and Slave identification</li><li>CRC validation</li><li>Communication diagnostics</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Sniffer_SPY_Merge.png" alt="ScanBus-BR Modbus RTU Sniffer" loading="lazy"></div>
+</article>
+<!-- SLAVE SIMULATOR -->
+<article class="tool reverse">
+<div class="tool-copy"><span class="tool-number">08 — SIMULATE</span><h3>Internal Slave / Server Simulator</h3>
+<p>Emulate Modbus Slave devices directly inside ScanBus-BR for PLC, software and embedded firmware development.</p>
+<ul class="tool-list"><li>Editable Slave / Server memory</li><li>Standard Modbus functions</li><li>Exception response simulation</li><li>Communication error simulation</li></ul></div>
+<div class="tool-media"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Table_Slave.png" alt="ScanBus-BR Internal Slave Simulator" loading="lazy"></div>
+</article>
+</div>
+</section>
+<!-- USE CASES -->
+<section class="use-cases">
+<div class="container">
+<div class="section-heading"><span class="section-kicker">Designed for the field</span><h2>From development bench to industrial maintenance.</h2></div>
+<div class="use-grid">
+<div class="use-item"><strong>Industrial Automation</strong><p>Test and diagnose communication with PLCs and industrial equipment.</p></div>
+<div class="use-item"><strong>PLC Commissioning</strong><p>Validate registers, communication parameters and device responses.</p></div>
+<div class="use-item"><strong>Embedded Development</strong><p>Develop and validate Modbus firmware without additional test equipment.</p></div>
+<div class="use-item"><strong>Industrial Maintenance</strong><p>Find intermittent communication faults and unknown device configurations.</p></div>
+<div class="use-item"><strong>Reverse Engineering</strong><p>Discover registers and observe device behavior without documentation.</p></div>
+<div class="use-item"><strong>Technical Support</strong><p>Reproduce communication problems and analyze protocol behavior.</p></div>
+<div class="use-item"><strong>Protocol Learning</strong><p>Explore Modbus frames, functions, exceptions and communication flow.</p></div>
+<div class="use-item"><strong>Educational Use</strong><p>Learn and demonstrate Modbus communication using practical tools.</p></div>
+</div>
+</div>
+</section>
+<!-- PLATFORMS -->
+<section id="platforms">
+<div class="container">
+<div class="section-heading"><span class="section-kicker">Choose your package</span><h2>Run it. Connect. Start working.</h2>
+<p>Windows 10 and 11: install the MSIX package, preferably from the Microsoft Store. Linux and Windows XP, 7 and 8: portable version, just extract and run.</p></div>
+<div class="platform-grid">
+<article class="platform-card"><h3>Windows 10 and 11</h3><p><strong>MSIX package</strong>, preferably from the <a href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare" target="_blank" rel="noopener noreferrer">Microsoft Store</a>. 64-bit.</p></article>
+<article class="platform-card"><h3>Windows XP, 7 and 8</h3><p><strong>Portable ZIP</strong> — no installer. Windows XP x64, 7 and 8 — 64-bit.</p></article>
+<article class="platform-card"><h3>Linux</h3><p><strong>Portable</strong> — 64-bit Linux support with compatibility across most distributions.</p></article>
+</div>
+<p class="languages"><strong>Available languages:</strong> English · Português · Español · Italiano</p>
+</div>
+</section>
+<!-- COMMUNITY -->
+<section id="community" class="community">
+<div class="container">
+<div class="community-box"><span class="section-kicker">Community</span>
+<h2>Questions, ideas or feedback?</h2>
+<p class="community-description">Join the ScanBus-BR community, report issues, discuss Modbus and help improve the project.</p>
+<div class="community-links">
+<a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+<a href="https://chat.whatsapp.com/D8ZMNuLCYgLK8Eeg8LdmF6" target="_blank" rel="noopener noreferrer">WhatsApp " Português"</a>
+<a href="https://chat.whatsapp.com/JjndsgL4jXF7VfToQ3cuBN" target="_blank" rel="noopener noreferrer">WhatsApp "English / Español"</a>
+<a href="https://t.me/Scanbus_br" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a href="https://www.youtube.com/channel/UCU19Zzi0tI-7OPVz2x3Vh9Q" target="_blank" rel="noopener noreferrer">YouTube</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SUPPORT / DONATION -->
+<section id="support" class="support">
+<div class="container">
+<div class="section-heading"><span class="section-kicker">Support the Project</span>
+<h2>Help keep ScanBus-BR free for everyone.</h2>
+<p>ScanBus-BR is an independent project developed and maintained during my free time. The software is completely free, with no advertisements, subscriptions, paid versions or hidden features.</p></div>
+<div class="support-grid">
+<!-- PAYPAL -->
+<article class="support-card"><div class="support-icon">$</div><h3>Donate via PayPal</h3>
+<p>Support the development of ScanBus-BR with a secure donation through PayPal.</p>
+<a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N" target="_blank" rel="noopener noreferrer">Donate with PayPal</a></article>
+<!-- PIX -->
+<article class="support-card"><div class="support-icon">PIX</div><h3>Donate via PIX</h3>
+<p>For users in Brazil, you can support the project directly using PIX.</p>
+<img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Pix_ScanBus-BR.jpeg" alt="ScanBus-BR PIX Donation QR Code" class="pix-image" loading="lazy"></article>
+</div>
+<p class="support-thanks">If ScanBus-BR has helped you solve a problem or saved valuable development time, consider supporting the project. Every contribution helps fund future improvements and new features.<br><br><strong>Thank you for helping keep ScanBus-BR free for everyone. ❤️</strong></p>
+</div>
+</section>
+<!-- DOWNLOAD -->
+<section id="download" class="download">
+<div class="container"><span class="section-kicker">Get ScanBus-BR</span>
+<h2>A complete Modbus toolkit. Completely free.</h2>
+<p class="download-description">Freeware. No advertisements. No bundled software. Windows 10 and 11: install the MSIX from the Microsoft Store. Windows XP, 7, 8 and Linux: download the portable release.</p>
+<div class="buttons">
+<a class="btn btn-store" href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>Get it from Microsoft Store</a>
+<a class="btn btn-primary download-latest" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">Download Latest Release</a>
+<a class="btn btn-secondary" href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">View Project on GitHub</a>
+</div>
+<p class="download-note">Downloads are distributed through the Microsoft Store and the official GitHub Releases page, where the MSIX and portable packages are also available.</p>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer>
+<div class="container footer-inner">
+<div>
+<div class="footer-brand"><img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Logo.png" alt="ScanBus-BR Logo" class="footer-logo">&nbsp; <span>ScanBus-BR</span></div>
+<small>Free Modbus Toolkit for Windows and Linux</small>
+</div>
+<div class="footer-links"><a href="#features">Features</a> <a href="#tools">Tools</a> <a href="#platforms">Platforms</a> <a href="#support">Support</a> <a href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare" target="_blank" rel="noopener noreferrer">Microsoft Store</a> <a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus">GitHub</a></div>
+</div>
+</footer>
+<script>
 async function carregarUltimaVersao(){
 try{
 const r=await fetch('https://api.github.com/repos/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases/latest');
@@ -1739,5 +397,6 @@ document.querySelectorAll('.download-latest').forEach(b=>b.href=rel.html_url);
 }catch(e){}
 }
 carregarUltimaVersao();
-</script> </body>
+</script>
+</body>
 </html>
