@@ -19,7 +19,7 @@ Unlike conventional Modbus simulators, ScanBus-BR combines multiple engineering 
 The software is distributed as **Freeware**, contains **no advertisements** and **no bundled software**.
 
 - **Windows 10 and 11:** install the **MSIX package**, preferably from the [Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare).
-- **Linux and Windows XP, 7 and 8:** **portable** version. Simply extract the ZIP file and start using it.
+- **Linux and Windows XP x64, 7 and 8 (64-bit only):** **portable** version. Simply extract the ZIP file and start using it.
 
 ---
 
@@ -42,7 +42,7 @@ The software is distributed as **Freeware**, contains **no advertisements** and 
 * ✔ Activity Logging
 * ✔ CRC Validation
 * ✔ Multiple Numeric Formats
-* ✔ Portable (Linux, Windows XP/7/8) and MSIX (Windows 10/11)
+* ✔ Portable (Linux, Windows XP x64/7/8 — 64-bit) and MSIX (Windows 10/11)
 * ✔ Windows and Linux Support
 * ✔ Completely Free
 
@@ -60,9 +60,9 @@ The software is distributed as **Freeware**, contains **no advertisements** and 
 
 * Windows 11 (64-bit) — MSIX / Microsoft Store
 * Windows 10 (64-bit, version 1809 or later) — MSIX / Microsoft Store
-* Windows 8 (64-bit) — portable ZIP
-* Windows 7 (64-bit) — portable ZIP
-* Windows XP x64 — portable ZIP
+* Windows 8 (64-bit only) — portable ZIP
+* Windows 7 (64-bit only) — portable ZIP
+* Windows XP x64 Edition (64-bit only) — portable ZIP
 * Linux (64-bit) — portable
 
 Most Linux distributions are supported.
@@ -119,7 +119,7 @@ The latest version is always available from the Microsoft Store and from the Git
 https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases
 
 - **Windows 10 and 11:** MSIX package ([Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare) recommended).
-- **Windows XP, 7 and 8:** `Windows 7 and 8.zip` (portable, no installation required).
+- **Windows XP x64, 7 and 8 (64-bit only):** `Windows 7 and 8.zip` (portable, no installation required).
 - **Linux:** portable package.
 
 ---
