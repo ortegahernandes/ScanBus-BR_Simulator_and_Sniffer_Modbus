@@ -4,19 +4,22 @@
 
 > **The Swiss Army Knife for Modbus Networks**
 
+**[Get it from Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare)** (Windows 10 and 11)
+
 <p align="center">
 <img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scanbus-BR-linux.png" width="900">
 </p>
 
 ## ScanBus-BR - Modbus Simulator and Sniffer
 
-ScanBus-BR is a **free**, **portable**, and feature-rich toolkit designed for professionals working with the Modbus protocol.
+ScanBus-BR is a **free** and feature-rich toolkit designed for professionals working with the Modbus protocol.
 
 Unlike conventional Modbus simulators, ScanBus-BR combines multiple engineering tools into a single application, making it ideal for commissioning, diagnostics, troubleshooting, reverse engineering, protocol learning, and embedded firmware development.
 
-The software is distributed as **Freeware**, contains **no advertisements**, **no bundled software**, and **requires no installation**.
+The software is distributed as **Freeware**, contains **no advertisements** and **no bundled software**.
 
-Simply extract the ZIP file and start using it.
+- **Windows 10 and 11:** install the **MSIX package**, preferably from the [Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare).
+- **Linux and Windows XP, 7 and 8:** **portable** version. Simply extract the ZIP file and start using it.
 
 ---
 
@@ -39,7 +42,7 @@ Simply extract the ZIP file and start using it.
 * ✔ Activity Logging
 * ✔ CRC Validation
 * ✔ Multiple Numeric Formats
-* ✔ Portable Application
+* ✔ Portable (Linux, Windows XP/7/8) and MSIX (Windows 10/11)
 * ✔ Windows and Linux Support
 * ✔ Completely Free
 
@@ -55,14 +58,16 @@ Simply extract the ZIP file and start using it.
 
 # Supported Operating Systems
 
-* Windows 7 (64-bit)
-* Windows 10 (64-bit)
-* Windows 11 (64-bit)
-* Linux (64-bit)
+* Windows 11 (64-bit) — MSIX / Microsoft Store
+* Windows 10 (64-bit, version 1809 or later) — MSIX / Microsoft Store
+* Windows 8 (64-bit) — portable ZIP
+* Windows 7 (64-bit) — portable ZIP
+* Windows XP x64 — portable ZIP
+* Linux (64-bit) — portable
 
 Most Linux distributions are supported.
 
-In most cases, simply extract the archive and run the executable.
+On the portable versions, in most cases, simply extract the archive and run the executable.
 
 ---
 
@@ -109,13 +114,13 @@ Instead, execute it from the Downloads folder or any other regular directory.
 
 # Download
 
-The latest version is always available from the GitHub Releases page.
+The latest version is always available from the Microsoft Store and from the GitHub Releases page.
 
 https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases
 
-The software is distributed as a portable ZIP package.
-
-No installation is required.
+- **Windows 10 and 11:** MSIX package ([Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare) recommended).
+- **Windows XP, 7 and 8:** `Windows 7 and 8.zip` (portable, no installation required).
+- **Linux:** portable package.
 
 ---
 
@@ -196,6 +201,7 @@ Useful information includes:
 - Operating System
 - Windows or Linux version
 - ScanBus-BR version
+- Package used (Microsoft Store / MSIX, portable ZIP or Linux)
 - Communication type (RTU, TCP or RTU over TCP)
 - Baud Rate
 - Parity
