@@ -80,48 +80,6 @@ https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Utiliti
 
 ---
 
-# Windows Users
-
-## SmartScreen Warning
-
-Since ScanBus-BR is distributed free of charge and does not include a commercial code-signing certificate, Windows SmartScreen may display a security warning when running the application for the first time.
-
-The screenshots below are shown in Portuguese, but the procedure is identical in all supported Windows languages.
-
-<p align="center">
-<img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Windows%20smartscreen%2001.png">
-</p>
-
-<p align="center">
-<img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Windows%20smartscreen%2002.png">
-</p>
-
-### Why isn't ScanBus-BR digitally signed?
-
-Obtaining a trusted code-signing certificate requires an annual subscription.
-
-Since ScanBus-BR is developed and distributed entirely free of charge, there is currently no funding available to purchase and maintain a commercial digital certificate.
-
----
-
-### Running ScanBus-BR
-
-If Windows SmartScreen is displayed:
-
-1. Click **More info**
-2. Click **Run anyway**
-
-After the first execution, Windows will remember your choice.
-
-## Smart APP Control (Windows - 11)
-"Windows 11 includes an additional layer of protection against very new or unsigned applications. Since Scanbus-BR is frequently updated, "Smart App Control" may block the use of Scanbus-BR. Below, you will find a guide (in English) on how to disable this feature."
-
-<p align="center">
-<img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/smartapp.png">
-</p>
-
----
-
 # Linux Users
 
 ## Chrome Download Warning
