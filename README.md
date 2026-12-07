@@ -174,7 +174,11 @@ Every contribution helps fund future improvements and new features.
 <img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/QR%20Code.png" width="300">
 </p>
 
-https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N
+<p align="center">
+  <a href="https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N">
+    <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" alt="Donate with PayPal">
+  </a>
+</p>
 
 ---
 
