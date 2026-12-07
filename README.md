@@ -126,21 +126,25 @@ Instead, execute it from the Downloads folder or any other regular directory.
 
 # Download
 
-<p align="center">
-  <a href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare">
-    <img src="https://get.microsoft.com/images/en-us%20dark.svg" height="55" alt="Get it from Microsoft Store">
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">
-    <img src="https://img.shields.io/badge/Download-Linux%20%7C%20Windows%20XP%2F7%2F8-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub Releases">
-  </a>
-</p>
-
 The latest version is always available from the Microsoft Store and from the GitHub Releases page.
 
-- **Windows 10 and 11:** MSIX package ([Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare) recommended).
-- **Windows XP x64, 7 and 8 (64-bit only):** `Windows 7 and 8.zip` (portable, no installation required).
-- **Linux:** portable package.
+---
+
+**Windows 10 and 11:** MSIX package (Microsoft Store recommended).
+
+<a href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" height="55" alt="Get it from Microsoft Store">
+</a>
+
+---
+
+**Windows XP x64, 7 and 8 (64-bit only):** `Windows 7 and 8.zip` (portable, no installation required).
+
+**Linux:** portable package.
+
+<a href="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/releases">
+  <img src="https://img.shields.io/badge/Download-Linux%20%7C%20Windows%20XP%2F7%2F8-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub Releases">
+</a>
 
 ---
 
