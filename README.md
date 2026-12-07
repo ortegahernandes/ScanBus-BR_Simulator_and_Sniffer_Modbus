@@ -4,7 +4,6 @@
 
 > **The Swiss Army Knife for Modbus Networks**
 
-**[Get it from Microsoft Store](https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare)** (Windows 10 and 11)
 
 <p align="center">
 <img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scanbus-BR-linux.png" width="900">
