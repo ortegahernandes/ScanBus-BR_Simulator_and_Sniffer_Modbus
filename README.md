@@ -176,7 +176,7 @@ Every contribution helps fund future improvements and new features.
 
 <p align="center">
   <a href="https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N">
-    <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" alt="Donate with PayPal">
+    <img src="https://img.shields.io/badge/Donate-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal">
   </a>
 </p>
 
