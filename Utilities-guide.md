@@ -610,7 +610,7 @@ Instead of entering registers one by one, you pick the device and load a ready-m
 
 * * *
 
-## Finding a Device
+### Finding a Device
 
 There are two ways to choose a device in the selection box:
 
@@ -623,7 +623,7 @@ There are two ways to choose a device in the selection box:
 
 * * *
 
-## Map Source and Contributing
+### Map Source and Contributing
 
 The maps in the Device Library come from **[mbmap-library](https://github.com/nobrega8/mbmap-library)**, an open library of Modbus register maps in the **MBMap** format (JSON, `.mbmap.json` files), created and maintained by **[nobrega8](https://github.com/nobrega8)**.
 
@@ -631,7 +631,7 @@ Many thanks to the maintainer and to everyone who contributes maps to the projec
 
 Each map describes one device model: the manufacturer, how to connect to it and what every register means.
 
-### Contributing New Maps
+#### Contributing New Maps
 
 Is your device missing, or did you find a wrong register? Contribute to **mbmap-library** so that everyone benefits:
 
@@ -649,7 +649,7 @@ Is your device missing, or did you find a wrong register? Contribute to **mbmap-
 
 * * *
 
-## Device Information
+### Device Information
 
 Besides the registers, each map carries extra information that is useful for communication. It is shown in the panel beside the register table.
 
@@ -672,7 +672,7 @@ The panel also shows a device description and a **reliability level** for the ma
 
 * * *
 
-## Register Table
+### Register Table
 
 When a device is selected, the table lists every register in the map:
 
@@ -692,7 +692,7 @@ The search box filters the table while you type. It searches all columns and ign
 
 * * *
 
-## Double-Click: a Single Register
+#### Double-Click: a Single Register
 
 **Double-click** a row in the table to open **only that register** in a separate window, ready for communication.
 
@@ -700,7 +700,7 @@ The window is a [Universal Table](#universal-tables). The serial settings of the
 
 * * *
 
-## Import: All Registers
+#### Import: All Registers
 
 The **Import** button loads the whole map:
 
@@ -710,7 +710,7 @@ The **Import** button loads the whole map:
 
 * * *
 
-## Exporting the Register List
+#### Exporting the Register List
 
 The **Save** button of the Device Library exports the register list of the selected device as:
 
@@ -720,7 +720,7 @@ The **Save** button of the Device Library exports the register list of the selec
 
 * * *
 
-# Register Window
+### Register Window
 
 [![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Library_Window.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Library_Window.png)
 
@@ -730,7 +730,7 @@ Each row has a checkbox in the **Active** column. Only checked rows are read fro
 
 * * *
 
-## Selecting Registers
+#### Selecting Registers
 
 - Check **item by item** to read only what you need.
 - Use the **select all** button to enable the entire table.
@@ -738,7 +738,7 @@ Each row has a checkbox in the **Active** column. Only checked rows are read fro
 
 * * *
 
-## Columns
+### Columns
 
 - Active
 - Register (Dec.)
@@ -754,7 +754,7 @@ The displayed value already applies the register type (`uint16`, `int32`, `float
 
 * * *
 
-## Writing to a Register
+### Writing to a Register
 
 Double-click a row to write to that register.
 
@@ -762,7 +762,7 @@ Writing is only available for coils and holding registers with write access, and
 
 * * *
 
-## Communication Indicator
+### Communication Indicator
 
 The window shows the communication status with an LED and a packet counter.
 
