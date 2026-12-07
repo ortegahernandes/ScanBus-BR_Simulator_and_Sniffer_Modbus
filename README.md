@@ -4,9 +4,14 @@
 
 > **The Swiss Army Knife for Modbus Networks**
 
+<p align="center">
+<img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Scanbus-BR-linux.png" width="900">
+</p>
 
 <p align="center">
-<img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scanbus-BR-linux.png" width="900">
+  <a href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store">
+  </a>
 </p>
 
 ## ScanBus-BR - Modbus Simulator and Sniffer
@@ -80,6 +85,7 @@ On the portable versions, in most cases, simply extract the archive and run the 
 ---
 
 # For more details, check out this Features guide.
+
 https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Utilities-guide.md
 
 ---
@@ -98,7 +104,7 @@ This warning is expected and **does not indicate malware**.
 
 ## Fedora users:
 
-You must run the Sniffer as root; 
+You must run the Sniffer as root;
 however, you can use the simulator as a normal user after granting access to the dialout group.
 
 ---
@@ -112,6 +118,12 @@ Instead, execute it from the Downloads folder or any other regular directory.
 ---
 
 # Download
+
+<p align="center">
+  <a href="https://apps.microsoft.com/detail/9n274bjwzdsh?ocid=webpdpshare">
+    <img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store">
+  </a>
+</p>
 
 The latest version is always available from the Microsoft Store and from the GitHub Releases page.
 
@@ -146,7 +158,7 @@ Every contribution helps fund future improvements and new features.
 # Donate via PayPal
 
 <p align="center">
-<img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/QR%20Code.png" width="300">
+<img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/QR%20Code.png" width="300">
 </p>
 
 https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N
@@ -156,7 +168,7 @@ https://www.paypal.com/donate/?hosted_button_id=6EUN9X4VDY88N
 # Donate via PIX (Brazil)
 
 <p align="center">
-<img src="https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Pix_ScanBus-BR.jpeg" width="300">
+<img src="https://raw.githubusercontent.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/main/Imagens/Pix_ScanBus-BR.jpeg" width="300">
 </p>
 
 Thank you for helping keep ScanBus-BR free for everyone.
