@@ -1,6 +1,6 @@
 # ScanBus-BR - Guia de Utilitarios / Utilities Guide
 
-> Guia completo de cada utilitario, tela e ferramenta do ScanBus-BR (Sniffer, Scanners, Simulador de Slave, Tabelas, etc). Para apresentacao geral do projeto, download, licenca e contato, veja o [README.md](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/README.md).
+> Guia completo de cada utilitario, tela e ferramenta do ScanBus-BR (Sniffer, Scanners, Simulador de Slave, Tabelas, etc). Para apresentacao geral do projeto, download, licenca e contato, veja o [README.md](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/README.md).
 
 # Traffic Data Analyzer
 
@@ -8,7 +8,7 @@ The **Traffic Data Analyzer** provides a real-time view of all Modbus communicat
 
 It is particularly useful for diagnosing intermittent communication problems, validating data integrity, and recording communication sessions for later analysis.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Traffic_Data.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Traffic_Data.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Traffic_Data.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Traffic_Data.png)
 
 ## Features
 
@@ -37,7 +37,7 @@ Connection parameters can be configured independently for each protocol.
 
 # Serial Modbus RTU
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/menu_rtu.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/menu_rtu.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/menu_rtu.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/menu_rtu.png)
 
 ## Available Settings
 
@@ -106,7 +106,7 @@ Lower values provide faster updates but increase communication traffic.
 
 # Modbus TCP/IP
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/menu_tcp.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/menu_tcp.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/menu_tcp.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/menu_tcp.png)
 
 ## Copy Local IP
 
@@ -182,9 +182,9 @@ Defines the polling interval for TCP communication.
 
 # Advanced Communication Settings
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Modbus_Definition_RTU.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Modbus_Definition_RTU.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Modbus_Definition_RTU.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Modbus_Definition_RTU.png)
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Modbus_Definition_TCP.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Modbus_Definition_TCP.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Modbus_Definition_TCP.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Modbus_Definition_TCP.png)
 
 The Advanced Settings window provides additional control over communication behavior.
 
@@ -230,7 +230,7 @@ This can simplify recovery in unstable networks.
 
 # Data Reading Screen
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Scanbus-BR-linux.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scanbus-BR-linux.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Scanbus-BR-linux.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Scanbus-BR-linux.png)
 
 The main reading window provides continuous monitoring of Modbus registers.
 
@@ -308,7 +308,7 @@ The available options automatically adapt according to the selected Modbus funct
 
 # 16-bit Write Window
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/write_16bits.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/write_16bits.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/write_16bits.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/write_16bits.png)
 
 The 16-bit write window supports all standard Modbus write functions.
 
@@ -342,7 +342,7 @@ This greatly simplifies debugging and firmware validation.
 
 # 32-bit Write Window
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/write_32bits.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/write_32bits.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/write_32bits.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/write_32bits.png)
 
 The 32-bit write window is intended for devices that store values across two consecutive Holding Registers.
 
@@ -381,7 +381,7 @@ This is the default and recommended option whenever supported by the target devi
 
 # 64-bit Write Window
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/write_64bits.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/write_64bits.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/write_64bits.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/write_64bits.png)
 
 The 64-bit write window allows writing values stored across four consecutive Holding Registers.
 
@@ -397,7 +397,7 @@ All byte-order options available throughout ScanBus-BR are supported.
 
 # Automatic Register Simulation
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Auto_Simulation.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Auto_Simulation.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Auto_Simulation.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Auto_Simulation.png)
 
 The Automatic Simulation tool continuously writes values to selected Holding Registers.
 
@@ -456,7 +456,7 @@ Function 16 is recommended whenever the target device supports it.
 
 # Communication Log
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Log_register.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Log_register.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Log_register.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Log_register.png)
 
 The integrated logging system records communication activity for later analysis.
 
@@ -501,7 +501,7 @@ Depending on the distribution, the file may be stored either beside the executab
 
 # Universal Tables
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Universal_table.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Universal_table.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Universal_table.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Universal_table.png)
 
 Universal Tables provide an independent floating window for monitoring additional Modbus registers.
 
@@ -557,9 +557,9 @@ This greatly simplifies diagnostics in complex PLCs and embedded devices.
 
 # Time Graph
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Graphic_time_1.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Graphic_time_1.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Graphic_time_1.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Graphic_time_1.png)
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Graphic_time_2.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Graphic_time_2.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Graphic_time_2.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Graphic_time_2.png)
 
 The Time Graph tool plots Modbus register values over time.
 
@@ -580,7 +580,7 @@ Each trace supports:
 - Line style
 - Marker points
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Graphic_time_3.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Graphic_time_3.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Graphic_time_3.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Graphic_time_3.png)
 
 * * *
 
@@ -602,7 +602,7 @@ These settings allow the graph to be optimized for both slow-changing variables 
 
 # Device Library
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Device_library.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Device_library.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Device_library.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Device_library.png)
 
 The **Device Library** lets you find the Modbus register map of a device by brand or model.
 
@@ -738,7 +738,7 @@ The **Save** button of the Device Library exports the register list of the selec
 
 ### Register Window
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Library_Window.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Library_Window.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Library_Window.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Library_Window.png)
 
 The Register Window shows all registers opened from the Device Library. The name of the loaded map is shown under **Last Modbus map loaded**.
 
@@ -860,7 +860,7 @@ Instead of manually testing each Modbus address or communication parameter, the 
 
 Automatically discovers valid Modbus devices, supported functions and accessible registers.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Scan_Device.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scan_Device.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Scan_Device.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Scan_Device.png)
 
 The scanner is especially useful when little or no documentation is available for the target equipment.
 
@@ -983,7 +983,7 @@ Available filters include:
 
 Automatically searches for the serial communication parameters required to communicate with an unknown Modbus RTU device.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Scan_RTU.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scan_RTU.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Scan_RTU.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Scan_RTU.png)
 
 Instead of manually trying dozens of communication combinations, ScanBus-BR performs the process automatically.
 
@@ -1073,7 +1073,7 @@ The more information you already know about the target device, the faster the sc
 
 Automatically searches for Modbus TCP devices within the local network.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Scan_TCP.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Scan_TCP.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Scan_TCP.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Scan_TCP.png)
 
 The TCP Scanner is useful when the IP address of a Modbus device is unknown.
 
@@ -1110,7 +1110,7 @@ Scanning multiple subnets is not supported.
 
 The Wide Vision tool makes it easy to identify register activity across large memory areas.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/wide_vision_1.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/wide_vision_1.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/wide_vision_1.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/wide_vision_1.png)
 
 Instead of continuously monitoring individual values, Wide Vision highlights every register that changes over time.
 
@@ -1153,7 +1153,7 @@ For the highest reliability, USB/RS485 converters based on the **CH340** or **CH
 
 # Serial Connection
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Menu_Sniffer.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Menu_Sniffer.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Menu_Sniffer.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Menu_Sniffer.png)
 
 ## Available Controls
 
@@ -1306,7 +1306,7 @@ Available only for Modbus RTU communication.
 
 # TCP/IP (Server) Connection
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Menu_Sniffer_tcp.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Menu_Sniffer_tcp.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Menu_Sniffer_tcp.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Menu_Sniffer_tcp.png)
 
 ## AT
 
@@ -1338,7 +1338,7 @@ Indicates data transmitted by the Modbus Server.
 
 The integrated terminal can also be used independently of the Modbus decoder.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Terminal_serial.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Terminal_serial.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Terminal_serial.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Terminal_serial.png)
 
 ## Display Formats
 
@@ -1367,7 +1367,7 @@ One of the most unique features of ScanBus-BR is the built-in Modbus RTU Slave S
 
 Instead of requiring external hardware, ScanBus-BR can emulate an entire Modbus Slave device directly inside the Sniffer.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Filter_Slave_Save_Sniffer.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Filter_Slave_Save_Sniffer.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Filter_Slave_Save_Sniffer.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Filter_Slave_Save_Sniffer.png)
 
 This feature is extremely useful during:
 
@@ -1381,7 +1381,7 @@ This feature is extremely useful during:
 
 ## Slave / Server ID Selection
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Slave_ID.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Slave_ID.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Slave_ID.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Slave_ID.png)
 
 Individual Slave IDs may be enabled or disabled.
 
@@ -1396,7 +1396,7 @@ Available commands:
 
 The Slave Simulator can intentionally generate communication errors.
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Error_simulations.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Error_simulations.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Error_simulations.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Error_simulations.png)
 
 Supported simulations:
 
@@ -1425,7 +1425,7 @@ Supported exception codes:
 
 # Editable Slave / Server Memory
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Table_Slave.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Table_Slave.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Table_Slave.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Table_Slave.png)
 
 The simulated Slave memory can be edited interactively.
 
@@ -1455,7 +1455,7 @@ Available commands:
 
 # Manual Register Editing
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Write_Slave.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Write_Slave.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Write_Slave.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Write_Slave.png)
 
 Registers may be edited individually.
 
@@ -1477,7 +1477,7 @@ Supported operations include:
 
 # Merge Table
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Sniffer_SPY_Merge.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Sniffer_SPY_Merge.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Sniffer_SPY_Merge.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Sniffer_SPY_Merge.png)
 
 The Merge Table reconstructs complete Modbus transactions by combining Master requests and Slave responses.
 
@@ -1506,7 +1506,7 @@ CSV files generated by the Merge Table can be analyzed using AI tools such as Ch
 
 # Parse Table
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Sniffer_SPY_Parse.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Sniffer_SPY_Parse.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Sniffer_SPY_Parse.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Sniffer_SPY_Parse.png)
 
 The Parse Table groups identical Modbus transactions together.
 
