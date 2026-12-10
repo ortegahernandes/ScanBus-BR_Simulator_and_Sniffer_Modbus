@@ -602,7 +602,7 @@ These settings allow the graph to be optimized for both slow-changing variables 
 
 # Device Library
 
-[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Device_library.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Device_library.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/raw/main/Imagens/Device%20library.png)](https://github.com/ortegahernandes/ScanBus-BR_Simulator_and_Sniffer_Modbus/blob/main/Imagens/Device%20library.png)
 
 The **Device Library** lets you find the Modbus register map of a device by brand or model.
 
