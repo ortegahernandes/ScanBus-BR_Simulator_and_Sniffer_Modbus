@@ -602,7 +602,7 @@ These settings allow the graph to be optimized for both slow-changing variables 
 
 # Device Library
 
-[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Device%20library.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Device%20library.png)
+[![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Device_library.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Device_library.png)
 
 The **Device Library** lets you find the Modbus register map of a device by brand or model.
 
@@ -619,7 +619,19 @@ There are two ways to choose a device in the selection box:
 
 > **Note**
 >
-> The maps are stored in `maps.zip`, located beside the ScanBus-BR executable. Each device is described by a JSON file listed in the `index.json` of the zip.
+> The maps are built into the ScanBus-BR executable. No extra files are needed, and nothing is written to disk when a map is loaded.
+
+* * *
+
+### Importing a Map File
+
+Your device is not in the list? If you have a map file in the **MBMap** format (`.mbmap.json`), click the **folder icon** next to the device selection box and choose the file.
+
+The map is added to the device list and selected automatically. From there it works like any other map: table, search, **Open**, double-click and **Save**.
+
+> **Note**
+>
+> Imported maps are kept in memory only. They disappear when ScanBus-BR is closed, so import the file again next time.
 
 * * *
 
@@ -633,7 +645,7 @@ Each map describes one device model: the manufacturer, how to connect to it and 
 
 #### Contributing New Maps
 
-Is your device missing, or did you find a wrong register? Contribute to **mbmap-library** so that everyone benefits:
+Is your device missing, or did you find a wrong register? Contribute to **mbmap-library** so that everyone benefits. The **Contribute to Modbus maps** link in the window takes you to the project.
 
 1. Read the [CONTRIBUTING.md](https://github.com/nobrega8/mbmap-library/blob/main/CONTRIBUTING.md) of the project.
 2. Write your map following the [MBMap specification](https://github.com/nobrega8/mbmap-library/blob/main/SPEC.md). Maps are stored as `maps/<vendor>/<model>.mbmap.json`, and the [JSON Schema](https://github.com/nobrega8/mbmap-library/blob/main/schema/mbmap-2.schema.json) of the project describes the structure of the file.
@@ -653,15 +665,15 @@ Is your device missing, or did you find a wrong register? Contribute to **mbmap-
 
 Besides the registers, each map carries extra information that is useful for communication. It is shown in the panel beside the register table.
 
-| Section           | Content                                                                   |
-|-------------------|---------------------------------------------------------------------------|
-| **Vendor**        | Manufacturer and website                                                  |
-| **Models**        | Models covered by the map                                                 |
-| **Configuration** | Protocol, serial settings, firmware, byte order, Unit ID and map revision |
-| **Documentation** | Documentation source and link                                             |
-| **Notes**         | Important remarks about the device                                        |
+| Section           | Content                                                                             |
+|-------------------|-------------------------------------------------------------------------------------|
+| **Vendor**        | Manufacturer and website                                                            |
+| **Models**        | Models covered by the map                                                           |
+| **Configuration** | Protocol, serial settings, firmware, byte order, Unit ID and map revision (with date) |
+| **Documentation** | Documentation source and link                                                       |
+| **Notes**         | Important remarks about the device                                                  |
 
-The panel also shows a device description and a **reliability level** for the map:
+The window also shows a device description and a **level of reliability** for the map:
 
 | Level          | Meaning                                   |
 |----------------|-------------------------------------------|
@@ -676,19 +688,19 @@ The panel also shows a device description and a **reliability level** for the ma
 
 When a device is selected, the table lists every register in the map:
 
-- Area
+- Function
 - Address (hexadecimal)
-- Address (decimal)
+- Address (Base 0)
 - Name
 - Type
 - Unit
 - Access
 
-The search box filters the table while you type. It searches all columns and ignores upper/lower case (for example `voltage`, `0010h`, `float32` or `RW`).
+The **Look in the table** box filters the table while you type. It searches all columns and ignores upper/lower case (for example `voltage`, `0010h`, `float32` or `RW`).
 
 > **Note**
 >
-> Before using a register or importing the map, check the **Device ID** field. The suggested value comes from the map when it defines one, otherwise it is `1`.
+> Before using a register or opening the map, check the **ID** field. The suggested value comes from the map when it defines one, otherwise it is `1`.
 
 * * *
 
@@ -696,17 +708,21 @@ The search box filters the table while you type. It searches all columns and ign
 
 **Double-click** a row in the table to open **only that register** in a separate window, ready for communication.
 
-The window is a [Universal Table](#universal-tables). The serial settings of the map are applied and the register name is kept as an alias.
+The window is a [Universal Table](#universal-tables). The serial settings of the map are applied, and the data format and byte order come from the register definition. The window is named `<device> - <register name>`, and the register name is kept as an alias.
 
 * * *
 
-#### Import: All Registers
+#### Open: All Registers
 
-The **Import** button loads the whole map:
+The **Open** button loads the whole map:
 
 1. Applies the communication settings defined in the map (for example, serial) and the Device ID.
 2. Stores each register name as an alias. Bits inside a word receive the bit name.
-3. Opens the **Register Window** with every item of the map, **initially all disabled**.
+3. Opens the [Register Window](#register-window) with every item of the map, **initially all disabled**.
+
+> **Note**
+>
+> The only exceptions are the registers that identify the device firmware (when the map defines them). They start enabled so that ScanBus-BR can detect the firmware version, see [Firmware Filter](#firmware-filter).
 
 * * *
 
@@ -724,21 +740,52 @@ The **Save** button of the Device Library exports the register list of the selec
 
 [![](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/raw/main/Imagens/Library_Window.png)](https://github.com/ortegahernandes/ScanBus-BR-Simulator-Modbus/blob/main/Imagens/Library_Window.png)
 
-The Register Window shows all registers imported from the Device Library.
+The Register Window shows all registers opened from the Device Library. The name of the loaded map is shown under **Last Modbus map loaded**.
 
 Each row has a checkbox in the **Active** column. Only checked rows are read from the device.
+
+* * *
+
+#### Window Controls
+
+| Control                  | Function                                                                                |
+|--------------------------|-----------------------------------------------------------------------------------------|
+| **ID**                   | Device ID (Unit ID) used for reading and writing                                        |
+| **Byte order**           | `ABCD`, `DCBA`, `BADC` or `CDAB`. Applied to every register immediately                 |
+| **Firmware**             | Shows only the registers that exist in the selected firmware                            |
+| **Filters the view by groups** | Shows only the registers of one group of the map                                  |
+| **All** / **Uncheck all**| Checks or unchecks registers in bulk                                                    |
+| **Look in the table**    | Filters the rows while you type                                                         |
+| **CSV**                  | Saves the table to a CSV file                                                           |
+
+The initial byte order comes from the map and can be changed at any time.
 
 * * *
 
 #### Selecting Registers
 
 - Check **item by item** to read only what you need.
-- Use the **select all** button to enable the entire table.
-- Use the **clear all** button to uncheck everything at once.
+- **All** checks the rows currently shown. If a search or group filter is active, only the filtered rows are checked.
+- **Uncheck all** clears everything. With a group selected in the filter, it clears only that group.
+
+> **Note**
+>
+> Some devices only answer when certain registers are requested together. When the map defines such a *read group*, checking one register of the group automatically requests the whole group in a single read.
 
 * * *
 
-### Columns
+#### Firmware Filter
+
+Many maps define registers that exist only in certain firmware versions.
+
+- The **Firmware** list shows **All firmware** plus one entry per version found in the map, with the number of registers that exist in it, for example `350 registers`.
+- If the map has registers that identify the firmware, ScanBus-BR reads them once after connecting and selects the matching version automatically. This entry is marked **from device**.
+- You can choose another version manually. Active registers that do not exist in the selected firmware are automatically unchecked.
+- If the map has no firmware information, the list is disabled.
+
+* * *
+
+#### Columns
 
 - Active
 - Register (Dec.)
@@ -750,21 +797,42 @@ Each row has a checkbox in the **Active** column. Only checked rows are read fro
 - Type
 - Access
 
-The displayed value already applies the register type (`uint16`, `int32`, `float32`, bit, etc.), scale and offset, and the byte and word order defined in the map.
+The displayed value already applies the register type (`uint16`, `int32`, `float32`, bit, etc.), scale and offset, and the byte and word order.
 
 * * *
 
-### Writing to a Register
+#### Scan Time
 
-Double-click a row to write to that register.
+The panel at the top shows:
+
+- **Total scan time**: the time, in milliseconds, between two readings of each item.
+- **Qty. of activated items**: how many items are being read.
+
+To protect the bus, the scan time is never lower than **10 ms per activated item**. For example, 309 activated items give a scan time of at least 3090 ms. Uncheck the items you do not need to read faster.
+
+* * *
+
+#### Writing to a Register
+
+Double-click a row to write to that register. The 16-bit, 32-bit or 64-bit write window opens according to the register type.
 
 Writing is only available for coils and holding registers with write access, and only while ScanBus-BR is connected to the device.
 
 * * *
 
-### Communication Indicator
+#### Saving to CSV
 
-The window shows the communication status with an LED and a packet counter.
+The **CSV** button saves the table, using `;` as separator. The file starts with a header containing the **ID**, **Byte order**, **Model** and **Firmware**, followed by the table.
+
+- Only the rows currently shown (search and group filters applied) are saved.
+- The **Active** column is saved as `ON` or `OFF`.
+- The file opens in Excel with accents displayed correctly.
+
+* * *
+
+#### Communication Indicator
+
+The window shows the communication status with an LED and a **full-cycle counter**.
 
 | LED         | Meaning                                             |
 |-------------|-----------------------------------------------------|
@@ -772,7 +840,7 @@ The window shows the communication status with an LED and a packet counter.
 | Red blink   | At least one register had an error during the cycle |
 | Off         | No new response                                     |
 
-The **packet counter** counts complete read cycles, meaning one pass over all active registers.
+The **full-cycle counter** counts complete read cycles, meaning one pass over all active registers.
 
 > **Note**
 >
